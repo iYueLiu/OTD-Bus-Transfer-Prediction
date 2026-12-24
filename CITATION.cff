@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript and this research software."
+type: software
+title: "OTD Bus Transfer Prediction"
+version: "0.1.0"
+authors:
+  - family-names: Liu
+    given-names: Yue
+    affiliation: "School of Transportation Engineering, Chang'an University, Xi'an 710064, China"
+    email: "liuyue@chd.edu.cn"
+  - family-names: Li
+    given-names: Yu
+    affiliation: "School of Transportation Engineering, Chang'an University, Xi'an 710064, China"
+    email: "ly17685456531@163.com"
+  - family-names: Deng
+    given-names: Yajuan
+    affiliation: "School of Transportation Engineering, Chang'an University, Xi'an 710064, China"
+    email: "yjdeng@chd.edu.cn"
+  - family-names: Liang
+    given-names: Guohua
+    affiliation: "School of Transportation Engineering, Chang'an University, Xi'an 710064, China"
+    email: "lgh@chd.edu.cn"
+contact:
+  - family-names: Liang
+    given-names: Guohua
+    affiliation: "School of Transportation Engineering, Chang'an University, Xi'an 710064, China"
+    email: "lgh@chd.edu.cn"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Liu
+      given-names: Yue
+      affiliation: "School of Transportation Engineering, Chang'an University, Xi'an 710064, China"
+      email: "liuyue@chd.edu.cn"
+    - family-names: Li
+      given-names: Yu
+      affiliation: "School of Transportation Engineering, Chang'an University, Xi'an 710064, China"
+      email: "ly17685456531@163.com"
+    - family-names: Deng
+      given-names: Yajuan
+      affiliation: "School of Transportation Engineering, Chang'an University, Xi'an 710064, China"
+      email: "yjdeng@chd.edu.cn"
+    - family-names: Liang
+      given-names: Guohua
+      affiliation: "School of Transportation Engineering, Chang'an University, Xi'an 710064, China"
+      email: "lgh@chd.edu.cn"
+  title: "When does aligning journeys by bearing improve cross-city prediction of bus transfer locations?"
+  notes: "Research manuscript"

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bus transfer locations · Liu, Li, Deng &amp; Liang</title>
+<meta name="author" content="Yue Liu">
+<meta name="author" content="Yu Li">
+<meta name="author" content="Yajuan Deng">
+<meta name="author" content="Guohua Liang">
+<link rel="stylesheet" href="style.css">
+<script defer src="data/series.js"></script>
+<script defer src="charts.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Bus transfer locations</h1>
+    <p>Cross-city prediction for single-transfer journeys</p>
+    <div class="byline">
+      Yue Liu, Yu Li, Yajuan Deng, and Guohua&nbsp;Liang<sup>*</sup><br>
+      Chang’an University &nbsp; / &nbsp; <a href="#notes">Study notes and contact</a>
+    </div>
+  </div>
+  <svg id="journey" viewBox="0 0 454 110" role="img" aria-label="Schematic bus journey from origin O via second boarding T to destination D">
+    <g fill="none" stroke-linejoin="round">
+      <path stroke="#d0d5d8" stroke-width="3" d="M8 86H108L168 26H286L306 6M81 108V68L121 28H194L242 76H352L382 106M342 4V38L306 74V105M450 18H394L369 43H256L211 88H151L132 107"/>
+      <path stroke="#a6c1d6" stroke-width="5" d="M228 43H310L344 9H410M3 28L29 54V76"/>
+      <path stroke="#efc1ad" stroke-width="5" d="M120 6L157 43H228M422 76L451 47"/>
+      <path stroke="#005a9c" stroke-width="6" d="M29 76H130L163 43H228"/>
+      <path stroke="#d1491d" stroke-width="6" d="M228 43L261 76H422"/>
+      <path stroke="#fff" stroke-width="2" d="M65 73V79M102 73V79M145 57L149 61M191 40V46M241 61L245 57M295 73V79M336 73V79M378 73V79"/>
+      <g stroke="#20272c" stroke-width="2.7" fill="white">
+        <circle cx="29" cy="76" r="6"/><circle cx="228" cy="43" r="8"/><circle cx="422" cy="76" r="6"/>
+      </g>
+    </g>
+    <g fill="#19222a" font-size="15" font-weight="bold" stroke="white" stroke-width="5" paint-order="stroke">
+      <text x="16" y="100">O · Origin</text>
+      <text x="228" y="22" text-anchor="middle">T · Second boarding</text>
+      <text x="438" y="100" text-anchor="end">D · Destination</text>
+    </g>
+  </svg>
+</header>
+<main>
+<nav aria-label="Experiments">
+  <a href="#geometry"><b>1</b><span>Transfer geometry</span></a>
+  <a href="#orientation"><b>2</b><span>Axis alignment</span></a>
+  <a href="#composition"><b>3</b><span>Bearing mix</span></a>
+  <a href="#calibration"><b>4</b><span>Local calibration</span></a>
+</nav>
+<div id="stage">
+  <div class="top">
+    <h2 id="question"></h2><span id="ref"></span>
+    <button id="reset">Reset settings</button>
+  </div>
+  <div id="city" role="group" aria-label="Study city">
+    <button data-city="xian">Xi’an</button><button data-city="santiago">Santiago</button><button data-city="salvador">Salvador</button>
+  </div>
+  <section id="geometry">
+    <aside>
+      <label>OD distance <output id="lenO" for="len"></output><input type="range" id="len" min="0" max="380" value="100"></label>
+      <label>Journey bearing <output id="bearingO" for="bearing"></output><input type="range" id="bearing" min="0" max="359" value="28"></label>
+      <div class="toggles">
+        <label><input type="checkbox" id="align"> Align OD horizontally</label>
+        <label><input type="checkbox" id="scale"> Divide coordinates by length</label>
+      </div>
+      <p class="hint">Select a point in (b) to place the second boarding T.</p>
+      <p class="hint">Bearing is measured counterclockwise from east. Aligning OD fixes the display angle at 0°.</p>
+      <p class="hint">Drag along a curve in (c) or (d) to change the OD distance.</p>
+    </aside>
+    <div class="pair">
+      <article>
+        <h3>(a) Observed second boardings <em id="observedCity"></em></h3>
+        <svg id="cloud" class="plot" viewBox="0 0 480 312" role="img" aria-label="Smoothed density in directed OTD coordinates"></svg>
+        <div class="key"><span>0</span><i class="density"></i><span id="peak"></span><span>Square-root scale</span></div>
+        <p class="coordinates">O = (−0.50, 0) &nbsp; &nbsp; D = (+0.50, 0)</p>
+      </article>
+      <article>
+        <h3>(b) M3 prediction <em>Synthetic example</em></h3>
+        <svg id="travel" class="plot" viewBox="0 0 480 312" role="img" aria-label="Map density from two synthetic source mixtures"></svg>
+        <div class="key"><span id="units"></span><span id="maxDensity"></span></div>
+        <p class="coordinates" id="candidate" aria-live="polite"></p>
+      </article>
+      <article class="profile">
+        <h3>(c) Beyond O or D <strong id="outside"></strong></h3>
+        <svg class="plot" id="exceedance" viewBox="0 0 480 178" role="img" aria-label="Share projecting beyond either endpoint by OD distance in the three cities"></svg>
+      </article>
+      <article class="profile">
+        <h3>(d) Mean offset from OD <strong id="off"></strong></h3>
+        <svg class="plot" id="offset" viewBox="0 0 480 178" role="img" aria-label="Mean perpendicular distance to the OD line by OD distance in the three cities"></svg>
+      </article>
+    </div>
+    <div class="summary"><p id="distanceText"></p></div>
+    <p class="note">Panel (a) pools lengths and bearings. Panel (b) uses two synthetic source cities and its own peak density. Rotating or rescaling the display keeps the M3 forecast fixed. Fitting M4 would require a separate model.</p>
+  </section>
+  <section id="orientation" hidden>
+    <aside>
+      <label>OD axis ω <output id="omegaO" for="omega"></output><input type="range" min="0" max="180" id="omega" value="60"></label>
+      <label>Target axis γ <output id="gammaO" for="gamma"></output><input type="range" min="0" max="180" id="gamma" value="52"></label>
+      <label>Variance ratio a / b <output id="ratioO" for="ratio"></output><input type="range" min="1" max="10" step="0.1" id="ratio" value="4"></label>
+      <label>Spread s₁ − s₂ <output id="spreadO" for="spread"></output><input type="range" min="0" max="4" step=".1" id="spread" value="2"></label>
+      <div class="presets" id="cases"><button>Target along fixed axis</button><button>Target along OD</button><button>Equal loss</button><button>Isotropic target</button></div>
+    </aside>
+    <div class="pair">
+      <article>
+        <h3>(a) Forecast ellipses</h3>
+        <svg class="plot" id="axes" viewBox="0 0 480 294" role="img" aria-label="Fixed, OD and target principal axes"></svg>
+        <div class="key"><span class="fixed">Fixed axis</span><span class="red">OD axis</span><span class="ink">Target axis</span></div>
+      </article>
+      <article>
+        <h3>(b) Angular factor <em>Drag to set ω and γ</em></h3>
+        <svg class="plot" id="angleMap" viewBox="0 0 480 294" role="img" aria-label="Orientation gain by OD and target angle"></svg>
+        <div class="key"><span>−1 &nbsp; Fixed</span><i class="diverge"></i><span>OD &nbsp; +1</span></div>
+      </article>
+    </div>
+    <div class="summary">
+      <div><small>Gain (nats per journey)</small><strong id="law"></strong></div>
+      <div><small>Angular factor</small><strong id="factor"></strong></div>
+      <p id="verdict" aria-live="polite"></p>
+    </div>
+    <p class="note">The Gaussian forecasts share a centre and principal variances, with b = 1. Gain = ½ (1/b − 1/a) (s₁ − s₂) sin ω sin(2γ − ω). The dashed boundaries mark equal loss. All orientations tie if the target is isotropic or a = b.</p>
+  </section>
+  <section id="composition" hidden>
+    <aside>
+      <label>Radial shift t <output id="radO" for="rad"></output><input type="range" id="rad" min="-40" max="40" value="25"></label>
+      <label>Paired shift s <output id="tanO" for="tan"></output><input type="range" id="tan" min="0" max="300" value="300"></label>
+      <p class="hint">Drag along (a) to vary the bearing discrepancy. In (b), compare two mixes with the same discrepancy.</p>
+    </aside>
+    <div class="pair">
+      <article>
+        <h3>(a) Radial reweighting <em>Fig. 6</em></h3>
+        <svg class="plot" id="radial" viewBox="0 0 480 294" role="img" aria-label="Observed and predicted changes in alignment gain"></svg>
+        <div class="key"><span class="teal" id="obs"></span><span class="red" id="pred"></span></div>
+      </article>
+      <article>
+        <h3>(b) Equal discrepancy <em>Fig. 7</em></h3>
+        <svg class="plot" id="paired" viewBox="0 0 480 294" role="img" aria-label="Change in the two equally distant mixes"></svg>
+        <div class="key"><span class="teal" id="plus"></span><span class="red" id="minus"></span></div>
+      </article>
+    </div>
+    <div class="summary">
+      <div><small>Common discrepancy</small><strong id="gap"></strong></div>
+      <div><small>Absolute A–B difference</small><strong id="difference"></strong></div>
+      <p id="mixText"></p>
+    </div>
+    <p class="note">Both panels show changes in G₂₃ relative to the original target mix, in thousandths of a nat per journey. Only the weights assigned to journey bearings change. Forecasts and recorded transfer locations stay fixed.</p>
+  </section>
+  <section id="calibration" hidden>
+    <aside>
+      <div class="budget">
+        <label for="number">Local journeys n</label>
+        <input type="number" id="number" aria-label="Exact number of local observations" min="0" max="5000" value="100">
+        <input type="range" min="0" max="5000" value="100" aria-label="Number of local journeys" id="n">
+      </div>
+      <div class="presets" id="counts"><button>0</button><button>25</button><button>50</button><button>100</button><button>500</button><button>1,000</button><button>5,000</button></div>
+      <p class="hint">Drag along either curve to select a sample size. Shading spans one standard deviation on each side of the mean.</p>
+    </aside>
+    <div class="pair">
+      <article>
+        <h3>(a) Calibration gain U₃(n) <em>Fig. 9a</em></h3>
+        <svg class="plot" id="u" viewBox="0 0 480 294" role="img" aria-label="Mean calibration gain and one standard deviation"></svg>
+        <div class="key"><span class="teal">Initial M3 − revised M3</span><span id="uSD"></span></div>
+      </article>
+      <article>
+        <h3>(b) Alignment gain G₂₃(n) <em>Fig. 9b</em></h3>
+        <svg class="plot" id="g" viewBox="0 0 480 294" role="img" aria-label="Mean alignment gain and one standard deviation"></svg>
+        <div class="key"><span class="blue">Revised M2 − revised M3</span><span id="gSD"></span></div>
+      </article>
+    </div>
+    <div class="summary">
+      <div><small>Calibration gain U₃</small><strong id="uVal"></strong></div>
+      <div><small>Alignment gain G₂₃</small><strong id="gVal"></strong></div>
+      <p id="updateText" aria-live="polite"></p>
+    </div>
+    <p class="note">Mean log loss differences in nats per journey on 16,384 fixed journeys per city. The bands use 50 paired draws. At n = 0 there is one initial comparison. The horizontal scale is log(1 + n).</p>
+    <details open>
+      <summary>Fig. 8 &nbsp; Training elsewhere versus locally</summary>
+      <p class="note">Separate kernel experiment at equal total training counts. Cells show mean G₂₃ ± one standard deviation in nats per journey. Negative values favour M2.</p>
+      <table><thead><tr><th>Journeys</th><th>Other cities</th><th>Local</th></tr></thead><tbody id="training"></tbody></table>
+    </details>
+  </section>
+</div>
+</main>
+<footer id="notes">
+  <h2>Study notes</h2>
+  <p>Given origin O and destination D, we predict where a passenger boards the second bus, T. M2 uses bearing in geographic coordinates. M3 rotates a common distribution with the OD axis. A positive G₂₃ means M3 has lower mean log loss than M2.</p>
+  <p>Each city serves in turn as the target for forecasts from the other two. The study includes 3,942,562 journeys, with 1,294,233 reserved for evaluation. The full-week and repeated-draw comparisons use different samples. The page contains aggregate results and synthetic examples only.</p>
+  <p><a href="mailto:liuyue@chd.edu.cn">Yue Liu</a>, <a href="mailto:ly17685456531@163.com">Yu Li</a>, <a href="mailto:yjdeng@chd.edu.cn">Yajuan Deng</a>, and <a href="mailto:lgh@chd.edu.cn">Guohua Liang</a><sup>*</sup>.
+    <cite>When does aligning journeys by bearing improve cross-city prediction of bus transfer locations?</cite> Research manuscript.</p>
+  <div class="byline">
+    School of Transportation Engineering, Chang’an University, Xi’an 710064, China<br>
+    <sup>*</sup>Corresponding author · Guohua Liang · <a href="mailto:lgh@chd.edu.cn">lgh@chd.edu.cn</a>
+  </div>
+  <div class="credit">Data sources &nbsp; <a href="https://doi.org/10.1016/j.tranpol.2026.104511">Xi’an · Li et al.</a> &nbsp; · &nbsp; <a href="https://www.dtpm.cl/index.php/documentos/matrices-de-viaje">Santiago · DTPM</a> &nbsp; · &nbsp; <a href="https://doi.org/10.17632/85fdtx3kr5.1">Salvador · SUNT</a> &nbsp; · &nbsp; <a href="fonts/OFL.txt">Charis SIL licence</a></div>
+</footer>
+<noscript>Enable JavaScript to use the four experiments.</noscript>
+</body>
+</html>
