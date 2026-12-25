@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the accompanying manuscript and this research software."
+message: "If you use this software, please cite the accompanying preprint (arXiv:2612.40609)."
 type: software
 title: "OTD Bus Transfer Prediction"
 version: "0.1.0"
@@ -26,7 +26,7 @@ contact:
     affiliation: "School of Transportation Engineering, Chang'an University, Xi'an 710064, China"
     email: "lgh@chd.edu.cn"
 preferred-citation:
-  type: unpublished
+  type: generic
   authors:
     - family-names: Liu
       given-names: Yue
@@ -45,4 +45,6 @@ preferred-citation:
       affiliation: "School of Transportation Engineering, Chang'an University, Xi'an 710064, China"
       email: "lgh@chd.edu.cn"
   title: "When does aligning journeys by bearing improve cross-city prediction of bus transfer locations?"
-  notes: "Research manuscript"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.40609"
+  notes: "arXiv:2612.40609 [preprint]"

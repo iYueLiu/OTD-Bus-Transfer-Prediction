@@ -6,7 +6,7 @@ Yue Liu, Yu Li, Yajuan Deng, and Guohua Liang<sup>*</sup>
 School of Transportation Engineering, Chang’an University, Xi’an 710064, China  
 <sup>*</sup>Corresponding author · [Guohua Liang](mailto:lgh@chd.edu.cn)
 
-**[Open the interactive explorer](https://iyueliu.github.io/OTD-Bus-Transfer-Prediction/)** · [Quick start](#quick-start) · [Data access](data/README.md) · [Results](#results) · [Experiments](experiments/README.md) · [Citation](#citation)
+**[arXiv:2612.40609](https://arxiv.org/abs/2612.40609)** · **[Open the interactive explorer](https://iyueliu.github.io/OTD-Bus-Transfer-Prediction/)** · [Quick start](#quick-start) · [Data access](data/README.md) · [Results](#results) · [Experiments](experiments/README.md) · [Citation](#citation)
 
 A bus agency knows where passengers start and end a journey involving one transfer. Where are they likely to board the second bus? This project predicts a **distribution of locations** using journeys from two other cities. It studies when turning each journey to a common bearing helps, and when a city has enough local observations to improve the transferred forecast.
 
@@ -145,13 +145,18 @@ This compact implementation covers the primary forecast comparisons, bearing shi
 
 ## Citation
 
-Yue Liu, Yu Li, Yajuan Deng, and Guohua Liang. *When does aligning journeys by bearing improve cross-city prediction of bus transfer locations?* Research manuscript. [Software citation](CITATION.cff)
+Yue Liu, Yu Li, Yajuan Deng, and Guohua Liang (2026). *When does aligning journeys by bearing improve cross-city prediction of bus transfer locations?* [arXiv:2612.40609](https://arxiv.org/abs/2612.40609).
+
+[BibTeX on arXiv](https://arxiv.org/bibtex/2612.40609) · [CITATION.cff](CITATION.cff)
 
 ```bibtex
-@unpublished{liu_otd_bus_transfer,
-  author = {Liu, Yue and Li, Yu and Deng, Yajuan and Liang, Guohua},
-  title  = {When does aligning journeys by bearing improve cross-city prediction of bus transfer locations?},
-  note   = {Research manuscript}
+@misc{liu2026doesaligningjourneysbearing,
+  title         = {When does aligning journeys by bearing improve cross-city prediction of bus transfer locations?},
+  author        = {Yue Liu and Yu Li and Yajuan Deng and Guohua Liang},
+  year          = {2026},
+  eprint        = {2612.40609},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.40609}
 }
 ```
 
