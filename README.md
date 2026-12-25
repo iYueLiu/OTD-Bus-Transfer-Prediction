@@ -145,7 +145,7 @@ This compact implementation covers the primary forecast comparisons, bearing shi
 
 ## Citation
 
-Yue Liu, Yu Li, Yajuan Deng, and Guohua Liang (2026). *When does aligning journeys by bearing improve cross-city prediction of bus transfer locations?* [arXiv:2612.40609](https://arxiv.org/abs/2612.40609).
+Yue Liu, Yu Li, Yajuan Deng, and Guohua Liang (2026). *When does aligning journeys by bearing improve cross-city prediction of bus transfer locations?* [arXiv:2612.40609](https://arxiv.org/abs/2612.40609). [https://doi.org/10.48550/arXiv.2612.40609](https://doi.org/10.48550/arXiv.2612.40609)
 
 [BibTeX on arXiv](https://arxiv.org/bibtex/2612.40609) · [CITATION.cff](CITATION.cff)
 
@@ -156,6 +156,7 @@ Yue Liu, Yu Li, Yajuan Deng, and Guohua Liang (2026). *When does aligning journe
   year          = {2026},
   eprint        = {2612.40609},
   archivePrefix = {arXiv},
+  doi           = {10.48550/arXiv.2612.40609},
   url           = {https://arxiv.org/abs/2612.40609}
 }
 ```
